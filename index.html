@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学途卫士 | 专注天津高中5人小组课 · 科学素养与英语精研</title>
+  <meta name="description" content="学途卫士（Guardian of the Learning Path）——专注天津高中5人小组课，位于天津小白楼国贸A座2506，提供高中全科教研与数字化英语词汇星图、高考长难句精练系统。" />
+  <style>
+    :root {
+      --navy-deep: #08182B;
+      --navy-mid: #11294D;
+      --navy-card: #0E223D;
+      --blue-accent: #2C55A0;
+      --gold: #E2C08D;
+      --gold-light: #F3DEC0;
+      --text-main: #F4F6F9;
+      --text-muted: #A9B8CC;
+      --border-subtle: rgba(226, 192, 141, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* 顶部导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 24, 43, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), #C49B60);
+      color: var(--navy-deep);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--gold);
+      margin-left: 6px;
+    }
+
+    /* 九大学科导航栏 */
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    nav a:hover {
+      color: var(--gold-light);
+      background: rgba(226, 192, 141, 0.12);
+    }
+    nav a.core-subj {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    nav a.nav-cta {
+      background: rgba(226, 192, 141, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    nav a.nav-cta:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* 首屏主视觉 */
+    .hero-section {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .hero-banner-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #28357A;
+    }
+    .hero-banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 540px;
+      object-fit: cover;
+    }
+    .hero-action-bar {
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy-card));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .hero-tagline h2 {
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .hero-tagline p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #CFA668);
+      color: var(--navy-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(226, 192, 141, 0.3);
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(226, 192, 141, 0.14);
+    }
+
+    /* 通用区块 */
+    section {
+      max-width: 1200px;
+      margin: 64px auto 0;
+      padding: 0 20px;
+    }
+    .sec-head {
+      margin-bottom: 28px;
+      border-left: 4px solid var(--gold);
+      padding-left: 14px;
+    }
+    .sec-head span {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+    }
+    .sec-head h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* 九大学科卡片网格 */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .subj-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .subj-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .subj-card.featured {
+      border-color: rgba(226, 192, 141, 0.4);
+      background: linear-gradient(160deg, #132C52 0%, #0C1E38 100%);
+    }
+    .subj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .subj-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .subj-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(226, 192, 141, 0.16);
+      color: var(--gold-light);
+    }
+    .subj-tag.sub-tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    .subj-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .subj-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .subj-link {
+      font-size: 13px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .subj-link:hover { text-decoration: underline; }
+
+    /* 师资团队 */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .teacher-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .teacher-role {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .teacher-name {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .teacher-bio {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* 校区信息 */
+    .campus-box {
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy-card));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .campus-item h4 {
+      color: var(--gold-light);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .campus-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 页脚 */
+    footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--border-subtle);
+      background: #05101E;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">XTWS</span>
+        <span class="brand-title">学途卫士<span class="brand-sub">专注天津高中5人小组课</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#subj-yuwen">语文</a>
+        <a href="#subj-shuxue" class="core-subj">数学</a>
+        <a href="#subj-yingyu" class="core-subj">英语</a>
+        <a href="#subj-wuli" class="core-subj">物理</a>
+        <a href="#subj-huaxue" class="core-subj">化学</a>
+        <a href="#subj-shengwu">生物</a>
+        <a href="#subj-zhengzhi">政治</a>
+        <a href="#subj-lishi">历史</a>
+        <a href="#subj-dili">地理</a>
+        <a href="https://work.xtwsedu.com/vocab-test.html" target="_blank" class="nav-cta">单词测试入口 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首屏主视觉 -->
+  <div class="hero-section">
+    <div class="hero-banner-box">
+      <img src="hero.png" alt="学途卫士 - 学途漫漫 卫士相伴 Guardian of the Learning Path" />
+    </div>
+    <div class="hero-action-bar">
+      <div class="hero-tagline">
+        <h2>专注天津高中5人小组课 · 全科教研与数字化精学</h2>
+        <p>摒弃机械刷题与死记硬背，以结构化思维拆解数理逻辑与高考英语语篇。</p>
+      </div>
+      <div class="hero-btns">
+        <a href="https://work.xtwsedu.com/vocab-test.html" target="_blank" class="btn-gold">单词测试学生端</a>
+        <a href="https://work.xtwsedu.com/sentence-test.html" target="_blank" class="btn-outline">长难句训练学生端</a>
+        <a href="https://words.xtwsedu.com" target="_blank" class="btn-outline">核心词汇星图</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 九大学科教研矩阵 -->
+  <section id="subjects">
+    <div class="sec-head">
+      <span>CURRICULUM MATRIX</span>
+      <h3>高中九大学科教研与学习入口</h3>
+    </div>
+    <div class="subjects-grid">
+      <div class="subj-card featured" id="subj-shuxue">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中数学</span>
+            <span class="subj-tag">核心王牌 · 5人小组</span>
+          </div>
+          <p class="subj-desc">聚焦天津高考函数、导数、解析几何与数列模型拆解，构建底层解题思维框架。</p>
+        </div>
+        <a href="#faculty" class="subj-link">查看数学教研团队 →</a>
+      </div>
+
+      <div class="subj-card featured" id="subj-yingyu">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中英语</span>
+            <span class="subj-tag">核心王牌 · 在线系统</span>
+          </div>
+          <p class="subj-desc">基于生词率科学分层，搭配7,298词视觉星图与2008-2026天津高考真题长难句意群精练。</p>
+        </div>
+        <div class="subj-links">
+          <a href="https://work.xtwsedu.com/vocab-test.html" target="_blank" class="subj-link">进入单词测试（学生端） →</a>
+          <a href="https://work.xtwsedu.com/sentence-test.html" target="_blank" class="subj-link">进入长难句训练（学生端） →</a>
+          <a href="https://words.xtwsedu.com" target="_blank" class="subj-link">打开核心词汇星图 →</a>
+        </div>
+      </div>
+
+      <div class="subj-card featured" id="subj-wuli">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中物理</span>
+            <span class="subj-tag">核心王牌 · 5人小组</span>
+          </div>
+          <p class="subj-desc">从力学、电磁学物理图景出发，打通复杂多过程综合题的临界分析与模型迁移。</p>
+        </div>
+        <a href="#faculty" class="subj-link">查看物理教研团队 →</a>
+      </div>
+
+      <div class="subj-card featured" id="subj-huaxue">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中化学</span>
+            <span class="subj-tag">核心王牌 · 5人小组</span>
+          </div>
+          <p class="subj-desc">系统梳理元素化合物推断、反应原理与工业流程题型，实现高频考点精准突破。</p>
+        </div>
+        <a href="#faculty" class="subj-link">查看化学教研团队 →</a>
+      </div>
+
+      <div class="subj-card" id="subj-yuwen">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中语文</span>
+            <span class="subj-tag sub-tag">高考基础学科</span>
+          </div>
+          <p class="subj-desc">现代文深度阅读逻辑梳理、文言文实词虚词体系化积累与思辨性作文审题立意训练。</p>
+        </div>
+        <a href="#campus" class="subj-link">咨询课程规划 →</a>
+      </div>
+
+      <div class="subj-card" id="subj-shengwu">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中生物</span>
+            <span class="subj-tag sub-tag">等级考选考</span>
+          </div>
+          <p class="subj-desc">紧扣教材核心概念与遗传规律推导，强化实验设计与长句规范作答训练。</p>
+        </div>
+        <a href="#campus" class="subj-link">咨询课程规划 →</a>
+      </div>
+
+      <div class="subj-card" id="subj-zhengzhi">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">思想政治</span>
+            <span class="subj-tag sub-tag">等级考选考</span>
+          </div>
+          <p class="subj-desc">构建经济、政治、哲学与国际模块知识图谱，结合时政热点训练主观题逻辑表达。</p>
+        </div>
+        <a href="#campus" class="subj-link">咨询课程规划 →</a>
+      </div>
+
+      <div class="subj-card" id="subj-lishi">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中历史</span>
+            <span class="subj-tag sub-tag">等级考选考</span>
+          </div>
+          <p class="subj-desc">打通中外历史时空纵横线索，提升史料实证解读能力与历史小论文论证结构。</p>
+        </div>
+        <a href="#campus" class="subj-link">咨询课程规划 →</a>
+      </div>
+
+      <div class="subj-card" id="subj-dili">
+        <div>
+          <div class="subj-top">
+            <span class="subj-name">高中地理</span>
+            <span class="subj-tag sub-tag">等级考选考</span>
+          </div>
+          <p class="subj-desc">自然地理成因推演与人文地理区域分析并重，强化图表信息提取与综合题答题模板。</p>
+        </div>
+        <a href="#campus" class="subj-link">咨询课程规划 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心师资团队 -->
+  <section id="faculty">
+    <div class="sec-head">
+      <span>CORE FACULTY</span>
+      <h3>资深教研师资团队</h3>
+    </div>
+    <div class="faculty-grid">
+      <div class="teacher-card">
+        <div class="teacher-role">高中数学 · 教研带头人</div>
+        <div class="teacher-name">浩然老师</div>
+        <p class="teacher-bio">哈尔滨工业大学毕业，全国卷高考数学满分得主，累计授课时长超 15,000 小时，擅长高维模型拆解与压轴题破局。</p>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-role">高中物理 · 教研带头人</div>
+        <div class="teacher-name">郭超老师</div>
+        <p class="teacher-bio">南开大学理论物理博士，累计授课时长超 15,000 小时，深谙物理本质规律，将抽象模型转化为直观物理图景。</p>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-role">高中化学 · 教研带头人</div>
+        <div class="teacher-name">杨老师</div>
+        <p class="teacher-bio">大连理工大学毕业，原知名教育机构化学教研组长，累计授课 10,000 小时，擅长化学反应原理与流程题体系化提分。</p>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-role">高中英语 · 教研带头人</div>
+        <div class="teacher-name">董老师</div>
+        <p class="teacher-bio">英国约克大学硕士、大连外国语大学本科，累计授课 15,000 小时，专注语篇意群精读与天津高考英语深度教研。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 校区地址与课程模式 -->
+  <section id="campus">
+    <div class="sec-head">
+      <span>CAMPUS & CONTACT</span>
+      <h3>教学中心与班级设置</h3>
+    </div>
+    <div class="campus-box">
+      <div class="campus-item">
+        <h4>教学中心地址</h4>
+        <p>天津市和平区小白楼国贸A座 2506 室<br />（地铁 1 号线小白楼站出口步行直达，交通便利）</p>
+      </div>
+      <div class="campus-item">
+        <h4>班型与学习支持</h4>
+        <p>专注天津高中 5 人精品小组课 & 1 对 1 定制辅导<br />配备独立玻璃研学室、课后英语精练追踪与晚间自习答疑</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 学途卫士（Guardian of the Learning Path）· www.xtwsedu.com 版权所有</p>
+    <p style="margin-top: 8px;">
+      <a href="https://work.xtwsedu.com/vocab-test.html" target="_blank">单词测试学生端</a> ·
+      <a href="https://work.xtwsedu.com/sentence-test.html" target="_blank">长难句学生端</a> ·
+      <a href="https://words.xtwsedu.com" target="_blank">在线核心词汇星图</a> ·
+      <a href="https://work.xtwsedu.com/hub.html" target="_blank">教研阅卷工作台</a>
+    </p>
+  </footer>
+
+</body>
+</html>
